@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Python Coding Challenges</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#F5F8FC;min-height:100vh;padding:2rem 1rem;display:flex;justify-content:center}
+#app{width:100%;max-width:660px}
+.card{background:#fff;border:1px solid #B4D6F1;border-radius:12px;overflow:hidden;display:flex;margin-bottom:1rem}
+.bar{width:5px;flex-shrink:0;background:linear-gradient(to bottom,#2069E7,#9F24E2,#CB0094)}
+.card-body{padding:1.25rem 1.25rem 1.25rem 1rem;flex:1}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#B4D6F1;color:#002273;letter-spacing:.05em;text-transform:uppercase}
+.card-title{font-size:18px;font-weight:bold;color:#002273;margin:8px 0}
+.card-desc{color:#3F3F3F;font-size:14px;line-height:1.6;margin-bottom:14px}
+.example-box{background:#F5F8FC;border-radius:8px;padding:10px 14px;border-left:3px solid #2069E7}
+.example-label{font-size:11px;color:#065BAA;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.example-box pre{font-family:Consolas,monospace;font-size:13px;color:#002273;white-space:pre-wrap}
+.code-label{font-size:12px;color:#065BAA;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
+textarea{width:100%;font-family:Consolas,monospace;font-size:13px;padding:10px 12px;border-radius:8px;border:1.5px solid #B4D6F1;color:#002273;background:#F5F8FC;resize:vertical;outline:none}
+textarea:focus{border-color:#065BAA;outline:2px solid #065BAA}
+.tip{font-size:11px;color:#3F3F3F;margin-top:4px;font-style:italic}
+.hint-box{background:#FFFBF0;border:1px solid #FFC656;border-radius:8px;padding:10px 14px;font-size:13px;color:#002273;margin-bottom:.75rem;line-height:1.6}
+.hint-box strong{color:#85580B}
+.feedback{border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:.75rem;line-height:1.7}
+.feedback.correct{background:#F0F9E8;border:1px solid #78BE20;color:#2A5C0A}
+.feedback.wrong{background:#FFF5F7;border:1px solid #D50056;color:#7A0030}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font-family:Arial,sans-serif;font-size:13px;font-weight:500;padding:8px 18px;border-radius:100px;cursor:pointer;transition:opacity .15s}
+button:hover:not(:disabled){opacity:.85}
+button:active:not(:disabled){transform:scale(.98)}
+.btn-outline{border:1.5px solid #065BAA;background:#fff;color:#065BAA}
+.btn-primary{border:none;background:#065BAA;color:#fff}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-next{border:none;background:linear-gradient(90deg,#2069E7,#9F24E2);color:#fff}
+.btn-clear{border:1.5px solid #065BAA;background:#fff;color:#065BAA;margin-left:auto;font-size:12px}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.dots{display:flex;gap:5px}
+.dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.dot-blue{background:#065BAA;color:#fff}
+.dot-green{background:#78BE20;color:#fff}
+.dot-amber{background:#FFC656;color:#fff}
+.dot-grey{background:#B4D6F1;color:#002273}
+.score{font-size:12px;color:#3F3F3F}
+.done-wrap{background:#fff;border:1px solid #B4D6F1;border-radius:12px;overflow:hidden;display:flex}
+.done-body{padding:2.5rem 1.5rem;flex:1;text-align:center}
+.done-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2069E7,#9F24E2);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center}
+.done-title{font-size:22px;font-weight:bold;color:#002273;margin-bottom:8px}
+.done-sub{color:#3F3F3F;font-size:14px;margin-bottom:4px}
+.done-score{color:#3F3F3F;font-size:14px;margin-bottom:1.5rem}
+.done-score span{color:#065BAA;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const challenges = [
+  {id:1,topic:"Variables",title:"Store your name",
+   desc:"Create a variable called name and assign your name to it as a string.",
+   example:'name = "Alice"',
+   hint:'Strings are wrapped in quotes. Try: name = "YourName"',
+   check:c=>/name\s*=\s*["'].+["']/.test(c)},
+  {id:2,topic:"Print",title:"Say hello",
+   desc:"Use print() to display the message: Hello, Python!",
+   example:'print("Hello, World!")',
+   hint:"The print() function outputs text. Make sure the message matches exactly.",
+   check:c=>/print\s*\(\s*["']Hello, Python!["']\s*\)/.test(c)},
+  {id:3,topic:"Maths",title:"Add two numbers",
+   desc:"Create two variables a = 5 and b = 3, then create a variable result that stores their sum.",
+   example:"result = 10 + 2",
+   hint:"Use the + operator. Define a, b, then result = a + b.",
+   check:c=>/a\s*=\s*5/.test(c)&&/b\s*=\s*3/.test(c)&&/result\s*=\s*a\s*\+\s*b/.test(c)},
+  {id:4,topic:"Lists",title:"Create a list",
+   desc:"Create a variable called fruits that holds a list of 3 fruit names.",
+   example:'colours = ["red", "blue", "green"]',
+   hint:"Lists use square brackets [ ]. Put 3 strings inside, separated by commas.",
+   check:c=>/fruits\s*=\s*\[.+,.+,.+\]/.test(c)},
+  {id:5,topic:"If statements",title:"Check a number",
+   desc:"Write an if statement that prints 'positive' if the variable x = 7 is greater than 0.",
+   example:"if age > 18:\n    print('adult')",
+   hint:"Set x = 7, then use: if x > 0:  (don't forget the colon and indentation!)",
+   check:c=>/x\s*=\s*7/.test(c)&&/if\s+x\s*>\s*0\s*:/.test(c)&&/print\s*\(\s*['"]positive['"]\s*\)/.test(c)},
+  {id:6,topic:"Loops",title:"Count to 5",
+   desc:"Use a for loop with range() to print the numbers 1 through 5.",
+   example:"for i in range(3):\n    print(i)",
+   hint:"Try: for i in range(1, 6):  — range(1, 6) gives 1, 2, 3, 4, 5.",
+   check:c=>/for\s+\w+\s+in\s+range\s*\(\s*1\s*,\s*6\s*\)/.test(c)&&/print/.test(c)},
+  {id:7,topic:"Functions",title:"Define a function",
+   desc:"Define a function called greet that takes a name parameter and prints 'Hello, {name}!'",
+   example:"def say_hi(person):\n    print('Hi, ' + person)",
+   hint:"Use def greet(name):  then inside, print('Hello, ' + name + '!')",
+   check:c=>/def\s+greet\s*\(\s*\w+\s*\)/.test(c)&&/print/.test(c)},
+];
+
+const FEEDBACK = [
+  {y:["That's it — you've created a string variable. In Python, = assigns a value to a name, and quotes tell Python the value is text.","Nicely done! String variables store text and can be reused anywhere in your code by just writing the variable name."],
+   n:["Make sure you're using the exact variable name: name (all lowercase). Then assign a string with quotes, like name = \"Alice\".","Almost — remember strings need to be wrapped in quotes, and the variable must be called name."]},
+  {y:["Perfect! print() sends output to the screen. The text inside the brackets must match exactly.","Spot on. The message sits inside quotes inside the brackets — that's the pattern for printing any text in Python."],
+   n:["The message needs to match exactly: Hello, Python! — check capitalisation, comma, and spacing. Wrap it in quotes inside print().","Close! Make sure you've written print(\"Hello, Python!\") — the exclamation mark and capital H both need to be there."]},
+  {y:["Great work! You've used variables to store numbers and the + operator to add them. result now holds 8.","Correct! Store values in variables, then combine them with operators like +, -, *, / — that's the foundation of all arithmetic in Python."],
+   n:["Make sure you define all three variables: a = 5, b = 3, and result = a + b. Each on its own line.","Check that a is 5, b is 3, and result is set to a + b using the + operator."]},
+  {y:["Excellent! Lists hold multiple values in one variable, in order — you can add, remove, or loop through them easily.","That's a valid list! Square brackets define it, and each item is separated by a comma. Indexing starts at 0."],
+   n:["The variable must be called fruits, with square brackets containing exactly 3 strings separated by commas — like fruits = [\"apple\", \"banana\", \"cherry\"].","Almost — make sure you have square brackets [ ] with 3 items inside, each wrapped in quotes."]},
+  {y:["Well done! The if statement checks a condition — if True, the indented code runs. Indentation is how Python knows what belongs inside the block.","Correct! The condition followed by a colon, then the indented print() call — that structure is used everywhere in Python."],
+   n:["Make sure you have x = 7, then if x > 0: (with a colon!), then print('positive') indented with 4 spaces underneath.","Check three things: the colon after if x > 0:, the indentation before print(), and that the word is exactly 'positive'."]},
+  {y:["Nice! range(1, 6) generates 1, 2, 3, 4, 5 — the first number is included, the last is not. The loop runs once for each.","Correct! Instead of writing print() five times, one loop handles it all — that's the power of iteration."],
+   n:["Use range(1, 6) to get 1 through 5 — range stops before the second number. Then call print() inside the loop, indented 4 spaces.","Almost — check that your range goes from 1 to 6 (not 0 to 5), and that print() is indented inside the loop."]},
+  {y:["Fantastic! def tells Python you're defining a reusable function. The parameter acts as a placeholder for whatever you pass in.","That's a proper function! Functions let you write code once and run it many times with different inputs."],
+   n:["Define the function with def greet(name): — don't forget the colon. Then on the next line, indented, add your print() call.","Make sure the function is named greet, takes one parameter, and has a print() statement inside. The def keyword, parentheses, and colon are all required."]},
+];
+
+function getFeedback(idx, correct) {
+  const pool = correct ? FEEDBACK[idx].y : FEEDBACK[idx].n;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+const PAIRS = {"(":")",  "[":"]", "{":"}", '"':'"', "'":"'"};
+const CLOSERS = new Set([")", "]", "}"]);
+
+let state = { current:0, code:"", showHint:false, feedback:null, firstTry:[], attempted:[], done:false };
+
+function setState(patch) {
+  Object.assign(state, patch);
+  render();
+}
+
+function updateCheckBtn() {
+  const btn = document.getElementById("btn-check");
+  if (btn) btn.disabled = !state.code.trim();
+}
+
+function handleTab(e) {
+  if (e.key !== "Tab") return;
+  e.preventDefault();
+    const ta = e.target, s = ta.selectionStart, en = ta.selectionEnd;
+    const next = state.code.substring(0,s) + "    " + state.code.substring(en);
+    state.code = next;
+    ta.value = next;
+    requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s + 4; });
+    updateCheckBtn();
+}
+
+function handlePairs(e) {
+  const ta = e.target, s = ta.selectionStart, en = ta.selectionEnd;
+  if (PAIRS[e.key]) {
+    e.preventDefault();
+    const closing = PAIRS[e.key], sel = state.code.substring(s, en);
+    const next = state.code.substring(0,s) + e.key + sel + closing + state.code.substring(en);
+    state.code = next;
+    ta.value = next;
+    requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s + 1 + (en > s ? sel.length : 0); });
+    updateCheckBtn();
+    return;
+  }
+  if (CLOSERS.has(e.key) && state.code[s] === e.key) {
+    e.preventDefault();
+    requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s + 1; });
+    return;
+  }
+  if (e.key === "Backspace" && s === en && s > 0) {
+    const before = state.code[s-1], after = state.code[s];
+    if (PAIRS[before] === after) {
+      e.preventDefault();
+      const next = state.code.substring(0,s-1) + state.code.substring(s+1);
+      state.code = next;
+      ta.value = next;
+      requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s - 1; });
+      updateCheckBtn();
+    }
+  }
+}
+
+function handleKeyDown(e) {
+  handleTab(e);
+  if (!e.defaultPrevented) handlePairs(e);
+}
+
+function checkAnswer() {
+  const ch = challenges[state.current];
+  if (!state.code.trim()) return;
+  const correct = ch.check(state.code);
+  const wasAttempted = state.attempted.includes(ch.id);
+  const newAttempted = wasAttempted ? state.attempted : [...state.attempted, ch.id];
+  const newFirstTry = (correct && !wasAttempted) ? [...state.firstTry, ch.id] : state.firstTry;
+  setState({ feedback:{ correct, text: getFeedback(state.current, correct) }, attempted:newAttempted, firstTry:newFirstTry });
+}
+
+function next() {
+  if (state.current + 1 >= challenges.length) { setState({done:true}); return; }
+  setState({current:state.current+1, code:"", feedback:null, showHint:false});
+}
+
+function reset() {
+  setState({current:0, code:"", showHint:false, feedback:null, firstTry:[], attempted:[], done:false});
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (state.done) { app.innerHTML = renderDone(); attachDone(); return; }
+  app.innerHTML = renderMain();
+  attachMain();
+}
+
+function renderDone() {
+  return `<div class="done-wrap">
+    <div class="bar"></div>
+    <div class="done-body">
+      <div class="done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="done-title">All 7 challenges complete</div>
+      <div class="done-sub">Topics covered: Variables · Print · Maths · Lists · If statements · Loops · Functions</div>
+      <div class="done-score">First-try score: <span>${state.firstTry.length} / ${challenges.length}</span></div>
+      <button class="btn-outline" id="btn-reset">Start over</button>
+    </div>
+  </div>`;
+}
+
+function attachDone() {
+  document.getElementById("btn-reset").onclick = reset;
+}
+
+function dotClass(i) {
+  const ch = challenges[i];
+  if (state.firstTry.includes(ch.id)) return "dot dot-green";
+  if (i === state.current) return "dot dot-blue";
+  if (state.attempted.includes(ch.id)) return "dot dot-amber";
+  return "dot dot-grey";
+}
+
+function renderMain() {
+  const ch = challenges[state.current];
+  const dots = challenges.map((c,i) => `<div class="${dotClass(i)}">${c.id}</div>`).join("");
+  const feedbackHtml = state.feedback
+    ? `<div class="feedback ${state.feedback.correct ? "correct" : "wrong"}"><strong>${state.feedback.correct ? "Correct — " : "Not quite — "}</strong>${state.feedback.text}</div>` : "";
+  const hintHtml = state.showHint
+    ? `<div class="hint-box"><strong>Hint: </strong>${ch.hint}</div>` : "";
+  const nextBtn = state.feedback && state.feedback.correct
+    ? `<button class="btn-next" id="btn-next">${state.current + 1 >= challenges.length ? "Finish" : "Next challenge →"}</button>` : "";
+  const codeEsc = state.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const exampleEsc = ch.example.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+  return `
+    <div class="progress-row">
+      <div class="dots">${dots}</div>
+      <span class="score">${state.firstTry.length}/${challenges.length} first try</span>
+    </div>
+    <div class="card">
+      <div class="bar"></div>
+      <div class="card-body">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+          <span class="badge">${ch.topic}</span>
+          <span style="font-size:12px;color:#3F3F3F">Challenge ${ch.id} of ${challenges.length}</span>
+        </div>
+        <div class="card-title">${ch.title}</div>
+        <div class="card-desc">${ch.desc}</div>
+        <div class="example-box">
+          <div class="example-label">Example</div>
+          <pre>${exampleEsc}</pre>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom:.75rem">
+      <label class="code-label">Your code</label>
+      <textarea id="code-input" rows="6" placeholder="Write your Python code here...">${codeEsc}</textarea>
+      <div class="tip">Tip: Tab to indent · brackets and quotes auto-close</div>
+    </div>
+    ${hintHtml}
+    ${feedbackHtml}
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-check" ${!state.code.trim()?"disabled":""}>Check my code</button>
+      <button class="btn-outline" id="btn-hint">${state.showHint ? "Hide hint" : "Show hint"}</button>
+      ${nextBtn}
+      <button class="btn-clear" id="btn-clear">Clear</button>
+    </div>`;
+}
+
+function attachMain() {
+  const ta = document.getElementById("code-input");
+  ta.onkeydown = handleKeyDown;
+  ta.oninput = e => { state.code = e.target.value; updateCheckBtn(); };
+  document.getElementById("btn-check").onclick = checkAnswer;
+  document.getElementById("btn-hint").onclick = () => setState({showHint:!state.showHint});
+  document.getElementById("btn-clear").onclick = () => setState({code:"", feedback:null, showHint:false});
+  const nb = document.getElementById("btn-next");
+  if (nb) nb.onclick = next;
+}
+
+render();
+</script>
+</body>
+</html>
